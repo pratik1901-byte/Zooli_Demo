@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #2b1a0e;
+  color: #3d2614;
+  font-family: 'Baloo 2', 'Baloo Thambi 2', 'Baloo Tammudu 2', 'Baloo Tamma 2', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html[lang='ta'] body { font-family: 'Baloo Thambi 2', 'Baloo 2', system-ui, sans-serif; }
+html[lang='te'] body { font-family: 'Baloo Tammudu 2', 'Baloo 2', system-ui, sans-serif; }
+html[lang='kn'] body { font-family: 'Baloo Tamma 2', 'Baloo 2', system-ui, sans-serif; }
+
+input { user-select: text; }
+
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid #ffd54f;
+  outline-offset: 3px;
+}
+
+/* Chunky storybook text with a soft outline */
+.text-storybook {
+  color: #fff;
+  text-shadow:
+    0 3px 0 rgba(61, 38, 20, 0.85),
+    0 0 18px rgba(255, 213, 79, 0.35);
+  -webkit-text-stroke: 1px rgba(61, 38, 20, 0.35);
+}
+
+.wood {
+  background:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.05) 0 6px, rgba(0, 0, 0, 0.04) 6px 13px),
+    linear-gradient(180deg, #a8703c, #7a5130);
+  border: 4px solid #4a2e17;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.25), 0 6px 0 #2b1a0e, 0 14px 24px rgba(0, 0, 0, 0.3);
+}
+
+.parchment {
+  background: radial-gradient(120% 120% at 30% 20%, #fffaf0 0%, #fbeccd 60%, #f1d9a8 100%);
+  border: 4px solid #d9b48a;
+  box-shadow: 0 8px 0 rgba(122, 81, 48, 0.35), 0 18px 40px rgba(43, 26, 14, 0.25);
+}
+
+.glass {
+  background: rgba(255, 248, 234, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- Ambient keyframes ---------- */
+@keyframes firefly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(var(--dx), var(--dy)); opacity: 0.9; }
+  70% { opacity: 0.3; }
+  90% { opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes leaf-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  25% { transform: translate3d(var(--sway), 20vh, 0) rotate(90deg); }
+  50% { transform: translate3d(calc(var(--sway) * -1), 50vh, 0) rotate(200deg); }
+  75% { transform: translate3d(var(--sway), 80vh, 0) rotate(290deg); opacity: 1; }
+  100% { transform: translate3d(0, 110vh, 0) rotate(360deg); opacity: 0; }
+}
+@keyframes cloud-drift {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(130vw); }
+}
+@keyframes butterfly-path {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(18vw, -8vh); }
+  50% { transform: translate(34vw, 4vh); }
+  75% { transform: translate(14vw, 10vh); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes wing {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.25); }
+}
+@keyframes ray {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
+}
+@keyframes kenburns {
+  0% { transform: scale(1.08) translate(0, 0); }
+  50% { transform: scale(1.14) translate(-1%, -1.2%); }
+  100% { transform: scale(1.08) translate(0, 0); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+/* A Bit swinging in Ollie's claws while she carries it. */
+@keyframes swing {
+  0%, 100% { transform: rotate(-11deg); }
+  50% { transform: rotate(11deg); }
+}
+@keyframes shine {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  60%, 100% { transform: translateX(250%) skewX(-20deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.animate-kenburns { animation: kenburns 38s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 24s linear infinite; }
+.animate-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+.animate-swing { animation: swing 1.4s ease-in-out infinite; transform-origin: 50% 0%; }
+
+.shine-sweep { position: relative; overflow: hidden; }
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
